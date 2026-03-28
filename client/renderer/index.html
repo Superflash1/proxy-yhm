@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>服务器网络浏览器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <button id="backBtn">后退</button>
+      <button id="forwardBtn">前进</button>
+      <button id="reloadBtn">刷新</button>
+      <input id="urlInput" type="text" placeholder="输入 URL，如 https://example.com" />
+      <button id="goBtn">访问</button>
+      <button id="bookmarkBtn">收藏</button>
+    </header>
+
+    <main class="main-layout">
+      <aside class="sidebar">
+        <h3>连接状态</h3>
+        <div id="connectionStatus" class="profile-badge">检测中...</div>
+        <h3>书签</h3>
+        <ul id="bookmarkList"></ul>
+        <h3>下载</h3>
+        <ul id="downloadList"></ul>
+      </aside>
+
+      <section class="viewer">
+        <div class="tabs-bar">
+          <div id="tabsContainer" class="tabs-container"></div>
+          <button id="newTabBtn" class="new-tab-btn">+ 新标签页</button>
+        </div>
+        <div id="webviewContainer" class="webview-container"></div>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
