@@ -10,7 +10,24 @@ const connectionStatus = document.getElementById('connectionStatus');
 const tabsContainer = document.getElementById('tabsContainer');
 const newTabBtn = document.getElementById('newTabBtn');
 const webviewContainer = document.getElementById('webviewContainer');
+const settingsBtn = document.getElementById('settingsBtn');
+const logsBtn = document.getElementById('logsBtn');
+const settingsDialog = document.getElementById('settingsDialog');
+const logsDialog = document.getElementById('logsDialog');
+const settingsClose = document.getElementById('settingsClose');
+const settingsCancel = document.getElementById('settingsCancel');
+const settingsSave = document.getElementById('settingsSave');
+const serverHostInput = document.getElementById('serverHostInput');
+const serverPortInput = document.getElementById('serverPortInput');
+const authTokenInput = document.getElementById('authTokenInput');
+const configPathLabel = document.getElementById('configPathLabel');
+const configSaveResult = document.getElementById('configSaveResult');
+const logsClose = document.getElementById('logsClose');
+const logsClear = document.getElementById('logsClear');
+const logsList = document.getElementById('logsList');
+const logFilter = document.getElementById('logFilter');
 const tabs = [];
+const logs = [];
 let activeTabId = null;
 let activeProfileId = 'default';
 
@@ -117,6 +134,46 @@ function bindWebviewEvents(tab) {
     tab.title = tab.webview.getTitle() || tab.url || '新标签页';
     renderTabs();
   });
+
+  tab.webview.addEventListener('did-fail-load', (event) => {
+    if (event.errorCode === -3) return;
+    appendDownload(`页面加载失败: ${event.errorDescription} (${event.errorCode})`);
+    addLog({
+      level: 'error',
+      type: 'webview',
+      message: `页面加载失败: ${event.errorDescription} (${event.errorCode})`,
+      time: new Date().toISOString(),
+      details: {
+        url: event.validatedURL,
+        errorCode: event.errorCode,
+        description: event.errorDescription,
+      },
+    });
+  });
+
+  tab.webview.addEventListener('did-finish-load', () => {
+    addLog({
+      level: 'info',
+      type: 'webview',
+      message: `页面加载完成 ${tab.webview.getURL()}`,
+      time: new Date().toISOString(),
+      details: { url: tab.webview.getURL() },
+    });
+  });
+
+  tab.webview.addEventListener('console-message', (event) => {
+    addLog({
+      level: event.level === 3 ? 'error' : 'info',
+      type: 'console',
+      message: event.message,
+      time: new Date().toISOString(),
+      details: {
+        url: tab.webview.getURL(),
+        line: event.line,
+        sourceId: event.sourceId,
+      },
+    });
+  });
 }
 
 function createTab(initialUrl = 'https://ipinfo.io/ip') {
@@ -177,6 +234,66 @@ function navigate(raw, forceNewTab = false) {
   webview.src = target;
 }
 
+function formatLogItem(item) {
+  const container = document.createElement('div');
+  container.className = `log-item log-${item.level || 'info'}`;
+
+  const meta = document.createElement('div');
+  meta.className = 'log-meta';
+  meta.textContent = `[${new Date(item.time).toLocaleTimeString()}] ${item.type}`;
+
+  const message = document.createElement('div');
+  message.className = 'log-message';
+  message.textContent = item.message;
+
+  container.append(meta, message);
+
+  if (item.details) {
+    const details = document.createElement('pre');
+    details.className = 'log-details';
+    details.textContent = JSON.stringify(item.details, null, 2);
+    container.appendChild(details);
+  }
+
+  return container;
+}
+
+function renderLogs() {
+  const filter = logFilter.value;
+  logsList.innerHTML = '';
+  logs
+    .filter((item) => filter === 'all' || item.type === filter)
+    .slice()
+    .reverse()
+    .forEach((item) => logsList.appendChild(formatLogItem(item)));
+}
+
+function addLog(item) {
+  logs.push(item);
+  if (logs.length > 500) logs.shift();
+  renderLogs();
+}
+
+async function openSettings() {
+  const config = await window.desktopAPI.getConfig();
+  serverHostInput.value = config.serverHost || '';
+  serverPortInput.value = config.serverPort || '';
+  authTokenInput.value = config.authToken || '';
+  configPathLabel.textContent = config.configFilePath
+    ? `配置文件: ${config.configFilePath}`
+    : '配置文件: 未知';
+  configSaveResult.textContent = '';
+  settingsDialog.showModal();
+}
+
+async function openLogs() {
+  const serverLogs = await window.desktopAPI.getLogs();
+  logs.length = 0;
+  serverLogs.forEach((item) => logs.push(item));
+  renderLogs();
+  logsDialog.showModal();
+}
+
 goBtn.addEventListener('click', () => navigate(urlInput.value));
 urlInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') navigate(urlInput.value);
@@ -214,9 +331,50 @@ bookmarkBtn.addEventListener('click', async () => {
   await refreshBookmarks();
 });
 
+settingsBtn.addEventListener('click', openSettings);
+settingsClose.addEventListener('click', () => settingsDialog.close());
+settingsCancel.addEventListener('click', () => settingsDialog.close());
+settingsSave.addEventListener('click', async () => {
+  const payload = {
+    serverHost: serverHostInput.value.trim(),
+    serverPort: Number(serverPortInput.value),
+    authToken: authTokenInput.value.trim(),
+  };
 
+  const result = await window.desktopAPI.setConfig(payload);
+  if (result.ok) {
+    configSaveResult.textContent = result.persisted
+      ? '已保存并应用（需刷新网页生效）'
+      : '已应用（未能写入配置文件）';
+  } else {
+    configSaveResult.textContent = result.message || '保存失败';
+  }
 
-window.desktopAPI.onNavigate((url) => navigate(url));
+  addLog({
+    level: result.ok ? 'info' : 'error',
+    type: 'config',
+    message: result.ok ? '配置已更新' : `配置更新失败: ${result.message || ''}`,
+    time: new Date().toISOString(),
+    details: payload,
+  });
+});
+
+logsBtn.addEventListener('click', openLogs);
+logsClose.addEventListener('click', () => logsDialog.close());
+logsClear.addEventListener('click', async () => {
+  await window.desktopAPI.clearLogs();
+  logs.length = 0;
+  renderLogs();
+});
+
+window.desktopAPI.onNavigate((payload) => {
+  if (typeof payload === 'string') {
+    navigate(payload);
+    return;
+  }
+  navigate(payload?.url, Boolean(payload?.newTab));
+});
+window.desktopAPI.onOpenUrl((url) => navigate(url, true));
 window.desktopAPI.onConnectionStatus((status) => {
   const ok = Boolean(status?.ok);
   connectionStatus.textContent = ok ? '已连接服务器' : '服务器未连接';
@@ -225,6 +383,13 @@ window.desktopAPI.onConnectionStatus((status) => {
 });
 window.desktopAPI.onDownloadStarted((payload) => {
   appendDownload(`开始下载: ${payload.fileName}`);
+  addLog({
+    level: 'info',
+    type: 'download',
+    message: `开始下载: ${payload.fileName}`,
+    time: new Date().toISOString(),
+    details: payload,
+  });
 });
 window.desktopAPI.onDownloadProgress((payload) => {
   if (payload.totalBytes > 0) {
@@ -234,6 +399,17 @@ window.desktopAPI.onDownloadProgress((payload) => {
 });
 window.desktopAPI.onDownloadDone((payload) => {
   appendDownload(`下载完成: ${payload.fileName} (${payload.state})`);
+  addLog({
+    level: payload.state === 'completed' ? 'info' : 'warn',
+    type: 'download',
+    message: `下载完成: ${payload.fileName} (${payload.state})`,
+    time: new Date().toISOString(),
+    details: payload,
+  });
+});
+
+window.desktopAPI.onAppLog((payload) => {
+  addLog(payload);
 });
 
 (async () => {

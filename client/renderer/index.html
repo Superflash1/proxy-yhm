@@ -15,6 +15,8 @@
       <input id="urlInput" type="text" placeholder="输入 URL，如 https://example.com" />
       <button id="goBtn">访问</button>
       <button id="bookmarkBtn">收藏</button>
+      <button id="settingsBtn" class="secondary-btn">设置</button>
+      <button id="logsBtn" class="secondary-btn">日志</button>
     </header>
 
     <main class="main-layout">
@@ -35,6 +37,57 @@
         <div id="webviewContainer" class="webview-container"></div>
       </section>
     </main>
+
+    <dialog id="settingsDialog">
+      <form id="settingsForm" method="dialog">
+        <header class="dialog-header">
+          <h3>连接设置</h3>
+          <button type="button" id="settingsClose">×</button>
+        </header>
+        <label>
+          服务器 IP
+          <input id="serverHostInput" type="text" placeholder="如 43.173.125.108" />
+        </label>
+        <label>
+          端口
+          <input id="serverPortInput" type="number" min="1" max="65535" />
+        </label>
+        <label>
+          密码
+          <input id="authTokenInput" type="password" placeholder="服务端密码" />
+        </label>
+        <div class="form-meta">
+          <span id="configPathLabel"></span>
+          <span id="configSaveResult"></span>
+        </div>
+        <footer class="dialog-actions">
+          <button type="button" id="settingsSave">保存并应用</button>
+          <button type="button" id="settingsCancel">取消</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="logsDialog">
+      <div class="dialog-header">
+        <h3>运行日志</h3>
+        <div class="dialog-actions">
+          <button type="button" id="logsClear">清空</button>
+          <button type="button" id="logsClose">关闭</button>
+        </div>
+      </div>
+      <div class="logs-toolbar">
+        <select id="logFilter">
+          <option value="all">全部类型</option>
+          <option value="health">健康检查</option>
+          <option value="proxy">代理请求</option>
+          <option value="webview">网页</option>
+          <option value="console">网页控制台</option>
+          <option value="download">下载</option>
+          <option value="config">配置</option>
+        </select>
+      </div>
+      <div id="logsList" class="logs-list"></div>
+    </dialog>
 
     <script src="./renderer.js"></script>
   </body>

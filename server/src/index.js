@@ -6,14 +6,42 @@ const WebSocket = require('ws');
 const PORT = Number(process.env.PORT || 8080);
 const AUTH_TOKEN = process.env.AUTH_TOKEN || 'change-me';
 
+function parseProxyAuth(header) {
+  if (!header || !header.startsWith('Basic ')) return null;
+  try {
+    const decoded = Buffer.from(header.slice(6), 'base64').toString('utf-8');
+    const [, password = ''] = decoded.split(':');
+    return password;
+  } catch {
+    return null;
+  }
+}
+
 function isAuthorized(req) {
   const token = req.headers['x-auth-token'];
-  return token && token === AUTH_TOKEN;
+  if (token && token === AUTH_TOKEN) return true;
+
+  const proxyAuth = req.headers['proxy-authorization'];
+  const password = parseProxyAuth(proxyAuth);
+  return password === AUTH_TOKEN;
 }
 
 function sendJson(res, statusCode, body) {
   res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(body));
+}
+
+function handleUnauthorized(resOrSocket, isConnect) {
+  if (isConnect) {
+    resOrSocket.write('HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="Proxy Gateway"\r\n\r\n');
+    resOrSocket.end();
+  } else {
+    resOrSocket.writeHead(407, {
+      'Proxy-Authenticate': 'Basic realm="Proxy Gateway"',
+      'Content-Type': 'application/json; charset=utf-8'
+    });
+    resOrSocket.end(JSON.stringify({ ok: false, message: 'Proxy Authentication Required' }));
+  }
 }
 
 const server = http.createServer((req, res) => {
@@ -22,7 +50,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (!isAuthorized(req)) {
-    return sendJson(res, 401, { ok: false, message: 'Unauthorized' });
+    return handleUnauthorized(res, false);
   }
 
   if (!req.url) {
@@ -66,9 +94,7 @@ const server = http.createServer((req, res) => {
 
 server.on('connect', (req, clientSocket, head) => {
   if (!isAuthorized(req)) {
-    clientSocket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');
-    clientSocket.destroy();
-    return;
+    return handleUnauthorized(clientSocket, true);
   }
 
   const [host, portStr] = (req.url || '').split(':');

@@ -11,7 +11,7 @@ body {
 
 .toolbar {
   display: grid;
-  grid-template-columns: auto auto auto 1fr auto auto auto;
+  grid-template-columns: auto auto auto 1fr auto auto auto auto;
   gap: 8px;
   padding: 10px;
   background: #111827;
@@ -19,7 +19,8 @@ body {
 }
 
 .toolbar button,
-.toolbar input {
+.toolbar input,
+.toolbar select {
   height: 34px;
   border-radius: 8px;
   border: 1px solid #374151;
@@ -30,6 +31,10 @@ body {
   color: #fff;
   padding: 0 12px;
   cursor: pointer;
+}
+
+.toolbar .secondary-btn {
+  background: #0f172a;
 }
 
 .toolbar input {
@@ -168,6 +173,24 @@ dialog {
   border: none;
   border-radius: 10px;
   padding: 16px;
+  width: min(760px, 92vw);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dialog-header h3 {
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 8px;
 }
 
 #settingsForm {
@@ -186,4 +209,70 @@ dialog {
   border-radius: 8px;
   border: 1px solid #d1d5db;
   padding: 0 8px;
+}
+
+.form-meta {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.logs-toolbar {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.logs-toolbar select {
+  height: 34px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+.logs-list {
+  max-height: 60vh;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.log-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px;
+  background: #f9fafb;
+}
+
+.log-info {
+  border-left: 4px solid #2563eb;
+}
+
+.log-warn {
+  border-left: 4px solid #d97706;
+}
+
+.log-error {
+  border-left: 4px solid #dc2626;
+}
+
+.log-meta {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.log-message {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.log-details {
+  margin: 6px 0 0;
+  font-size: 12px;
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 6px;
+  padding: 8px;
+  overflow: auto;
 }

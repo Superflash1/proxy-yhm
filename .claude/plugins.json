@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "lastUpdated": 1774796166905,
+  "plugins": [
+    {
+      "filename": "code-reviewer.md",
+      "type": "agent",
+      "metadata": {
+        "sourcePath": "code-reviewer.md",
+        "filename": "code-reviewer.md",
+        "name": "code-reviewer",
+        "description": "Use this agent when a major project step has been completed and needs to be reviewed against the original plan and coding standards. Examples: <example>Context: The user is creating a code-review agent that should be called after a logical chunk of code is written. user: \"I've finished implementing the user authentication system as outlined in step 3 of our plan\" assistant: \"Great work! Now let me use the code-reviewer agent to review the implementation against our plan and coding standards\" <commentary>Since a major project step has been completed, use the code-reviewer agent to validate the work against the plan and identify any issues.</commentary></example> <example>Context: User has completed a significant feature implementation. user: \"The API endpoints for the task management system are now complete - that covers step 2 from our architecture document\" assistant: \"Excellent! Let me have the code-reviewer agent examine this implementation to ensure it aligns with our plan and follows best practices\" <commentary>A numbered step from the planning document has been completed, so the code-reviewer agent should review the work.</commentary></example>\n",
+        "category": "plugins",
+        "type": "agent",
+        "size": 3888,
+        "contentHash": "b17be291994b798cf34b74c5d0afcb9da92dd466453557933161cc4e7332029d",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "brainstorm.md",
+      "type": "command",
+      "metadata": {
+        "sourcePath": "brainstorm.md",
+        "filename": "brainstorm.md",
+        "name": "brainstorm",
+        "description": "Deprecated - use the superpowers:brainstorming skill instead",
+        "category": "plugins",
+        "type": "command",
+        "size": 262,
+        "contentHash": "9c8219cf19f34a002766132800666f196afc2ff09befa1afa5726426ee3ee6c8",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "execute-plan.md",
+      "type": "command",
+      "metadata": {
+        "sourcePath": "execute-plan.md",
+        "filename": "execute-plan.md",
+        "name": "execute-plan",
+        "description": "Deprecated - use the superpowers:executing-plans skill instead",
+        "category": "plugins",
+        "type": "command",
+        "size": 266,
+        "contentHash": "622568a30dc85e7f57a32d581bfad17ca138c141d8fd6a184b7d9e848abd4035",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "write-plan.md",
+      "type": "command",
+      "metadata": {
+        "sourcePath": "write-plan.md",
+        "filename": "write-plan.md",
+        "name": "write-plan",
+        "description": "Deprecated - use the superpowers:writing-plans skill instead",
+        "category": "plugins",
+        "type": "command",
+        "size": 262,
+        "contentHash": "1a932a02e5115234fa83a4a248ea744d64ed4688fa0f74613f7400d97dcd82cc",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "brainstorming",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "brainstorming",
+        "filename": "brainstorming",
+        "name": "brainstorming",
+        "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+        "category": "plugins",
+        "type": "skill",
+        "size": 52545,
+        "contentHash": "bba47904a7f6bbee3bf8a107ebbe84e65d392be683bbb898ded736b29e415f90",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "dispatching-parallel-agents",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "dispatching-parallel-agents",
+        "filename": "dispatching-parallel-agents",
+        "name": "dispatching-parallel-agents",
+        "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+        "category": "plugins",
+        "type": "skill",
+        "size": 6441,
+        "contentHash": "76806091c7f923ba2596546b19cccd98a08e57a68745df77c3a7b998fe838e2b",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "executing-plans",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "executing-plans",
+        "filename": "executing-plans",
+        "name": "executing-plans",
+        "description": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+        "category": "plugins",
+        "type": "skill",
+        "size": 2459,
+        "contentHash": "a711f83fb762e2ea0fa151f598893da9911a408895c91cc7a7e0770dd59a27b3",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "finishing-a-development-branch",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "finishing-a-development-branch",
+        "filename": "finishing-a-development-branch",
+        "name": "finishing-a-development-branch",
+        "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup",
+        "category": "plugins",
+        "type": "skill",
+        "size": 4250,
+        "contentHash": "dd2f82c6dc8582b621f9eb57fcb65f557f88eadf872727ac81d0840ae12c504e",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "receiving-code-review",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "receiving-code-review",
+        "filename": "receiving-code-review",
+        "name": "receiving-code-review",
+        "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+        "category": "plugins",
+        "type": "skill",
+        "size": 6314,
+        "contentHash": "c9382e92b8f32363566068ecfed19d3b2651eaf40d3942b24840f839dedfc406",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "requesting-code-review",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "requesting-code-review",
+        "filename": "requesting-code-review",
+        "name": "requesting-code-review",
+        "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+        "category": "plugins",
+        "type": "skill",
+        "size": 6320,
+        "contentHash": "a5ff68586ccf62d1803cedeb71d60fd96ec05591d29c8d123196117eefd34cd0",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "subagent-driven-development",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "subagent-driven-development",
+        "filename": "subagent-driven-development",
+        "name": "subagent-driven-development",
+        "description": "Use when executing implementation plans with independent tasks in the current session",
+        "category": "plugins",
+        "type": "skill",
+        "size": 19511,
+        "contentHash": "081ad3869e55c80bf8f890b4768a90c0e8057daf94b1b6fadebfc85ea5b8304a",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "systematic-debugging",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "systematic-debugging",
+        "filename": "systematic-debugging",
+        "name": "systematic-debugging",
+        "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+        "category": "plugins",
+        "type": "skill",
+        "size": 40755,
+        "contentHash": "4999cb851360485eca5074e727bbdd62ef20549c5d5b01216fcbf5831badb473",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "test-driven-development",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "test-driven-development",
+        "filename": "test-driven-development",
+        "name": "test-driven-development",
+        "description": "Use when implementing any feature or bugfix, before writing implementation code",
+        "category": "plugins",
+        "type": "skill",
+        "size": 18118,
+        "contentHash": "7dee67b4af6bdccc7a914ca34533184d64592d0f5b23aeae631538168db14994",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "using-git-worktrees",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "using-git-worktrees",
+        "filename": "using-git-worktrees",
+        "name": "using-git-worktrees",
+        "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - creates isolated git worktrees with smart directory selection and safety verification",
+        "category": "plugins",
+        "type": "skill",
+        "size": 5635,
+        "contentHash": "de9dcde34840eee074047ec327d4ea6ca4954c5a73a6d874dc48f25fe46c9e7c",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "using-superpowers",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "using-superpowers",
+        "filename": "using-superpowers",
+        "name": "using-superpowers",
+        "description": "Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions",
+        "category": "plugins",
+        "type": "skill",
+        "size": 10783,
+        "contentHash": "5fa548a85ce639dc6a2ea53607f9d405363c9b935004d0d95dc16e9629752d00",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "verification-before-completion",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "verification-before-completion",
+        "filename": "verification-before-completion",
+        "name": "verification-before-completion",
+        "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+        "category": "plugins",
+        "type": "skill",
+        "size": 4201,
+        "contentHash": "ea52d15aabaf72bc6b558efe2c126f161b53961090ddcd712000273bfe8c7b6c",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "writing-plans",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "writing-plans",
+        "filename": "writing-plans",
+        "name": "writing-plans",
+        "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+        "category": "plugins",
+        "type": "skill",
+        "size": 7760,
+        "contentHash": "90056bad3d5f196fa7c9fec0ffe592e6d9c86bc983e406642a51d1a4198b7024",
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "writing-skills",
+      "type": "skill",
+      "metadata": {
+        "sourcePath": "writing-skills",
+        "filename": "writing-skills",
+        "name": "writing-skills",
+        "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+        "category": "plugins",
+        "type": "skill",
+        "size": 103331,
+        "contentHash": "38ba648975ae6ba512d6695676f146163db61a496b867f716f4bdfb0ee3aca3e",
+        "installedAt": 1774796078444,
+        "updatedAt": 1774796078444,
+        "packageName": "superpowers",
+        "packageVersion": "5.0.6"
+      }
+    },
+    {
+      "filename": "error-detective.md",
+      "type": "agent",
+      "metadata": {
+        "sourcePath": "error-detective.md",
+        "filename": "error-detective.md",
+        "name": "error-detective",
+        "description": "Search logs and codebases for error patterns, stack traces, and anomalies. Correlates errors across systems and identifies root causes. Use PROACTIVELY when debugging issues, analyzing logs, or investigating production errors.",
+        "category": "plugins",
+        "type": "agent",
+        "size": 1239,
+        "contentHash": "a741652957768334bd481ef0c18f348a5468ed551f2bdc2621c521a3be181b49",
+        "installedAt": 1774796166904,
+        "updatedAt": 1774796166904,
+        "packageName": "error-debugging",
+        "packageVersion": "1.2.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "remote-network-browser",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "npm --workspace client run dev",
+    "dev:server": "npm --workspace server run dev",
+    "start:client": "npm --workspace client run start",
+    "start:server": "npm --workspace server run start",
+    "build:client:win": "npm --workspace client run build:win"
+  }
+}
